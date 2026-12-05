@@ -1,0 +1,143 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { computeTier, computeStats, type IntelItem, type Region } from "@/lib/types";
+
+type SortMode = "priceAsc" | "latestDiscussion";
+type RegionFilter = "全部" | Region;
+
+const KW_LABELS: Array<[keyof IntelItem["kwDetail"], string]> = [
+  ["vps", "VPS"],
+  ["nat", "NAT"],
+  ["hk", "HK"],
+  ["portForward", "端口转发"],
+  ["freeTrial", "免费试用"],
+];
+
+function freshnessLabel(date: string | null): string {
+  if (!date) return "未核实";
+  return date;
+}
+
+export default function IntelExplorer({ items }: { items: IntelItem[] }) {
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState<RegionFilter>("全部");
+  const [onlyQualified, setOnlyQualified] = useState(false);
+  const [onlyFreeTrial, setOnlyFreeTrial] = useState(false);
+  const [onlyBenchmark, setOnlyBenchmark] = useState(false);
+  const [sort, setSort] = useState<SortMode>("priceAsc");
+
+  const stats = useMemo(() => computeStats(items), [items]);
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const filtered = items.filter((item) => {
+      if (q) {
+        const hay = `${item.merchant} ${item.url} ${item.priceText} ${item.riskNote}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      if (region !== "全部" && item.region !== region) return false;
+      if (onlyQualified && computeTier(item) !== "正式推送") return false;
+      if (onlyFreeTrial && item.kwDetail.freeTrial !== "是") return false;
+      if (onlyBenchmark && !item.isBenchmark) return false;
+      return true;
+    });
+    const sorted = [...filtered];
+    if (sort === "priceAsc") {
+      sorted.sort((a, b) => {
+        if (a.priceMonthlyCny === null && b.priceMonthlyCny === null) return 0;
+        if (a.priceMonthlyCny === null) return 1;
+        if (b.priceMonthlyCny === null) return -1;
+        return a.priceMonthlyCny - b.priceMonthlyCny;
+      });
+    } else {
+      sorted.sort((a, b) => {
+        if (!a.latestDiscussionDate && !b.latestDiscussionDate) return 0;
+        if (!a.latestDiscussionDate) return 1;
+        if (!b.latestDiscussionDate) return -1;
+        return b.latestDiscussionDate.localeCompare(a.latestDiscussionDate);
+      });
+    }
+    return sorted;
+  }, [items, query, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
+
+  return (
+    <div>
+      <section className="stats" aria-label="统计">
+        <div className="stat"><strong>{stats.total}</strong><span>总收录</span></div>
+        <div className="stat"><strong>{stats.benchmark}</strong><span>对标池</span></div>
+        <div className="stat"><strong>{stats.qualified}</strong><span>达标推送</span></div>
+        <div className="stat"><strong>{stats.leadPool}</strong><span>线索池</span></div>
+      </section>
+
+      <section className="filters" aria-label="筛选">
+        <input
+          type="search"
+          placeholder="搜索商家 / 关键词 / 价格…"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          aria-label="关键词搜索"
+        />
+        <select value={region} onChange={(e) => setRegion(e.target.value as RegionFilter)} aria-label="地区">
+          <option value="全部">全部地区</option>
+          <option value="HK">HK</option>
+          <option value="国内">国内</option>
+          <option value="其他">其他</option>
+        </select>
+        <select value={sort} onChange={(e) => setSort(e.target.value as SortMode)} aria-label="排序">
+          <option value="priceAsc">价格从低到高</option>
+          <option value="latestDiscussion">最新社区讨论</option>
+        </select>
+        <label><input type="checkbox" checked={onlyQualified} onChange={(e) => setOnlyQualified(e.target.checked)} /> 只看达标推送</label>
+        <label><input type="checkbox" checked={onlyFreeTrial} onChange={(e) => setOnlyFreeTrial(e.target.checked)} /> 只看免费试用</label>
+        <label><input type="checkbox" checked={onlyBenchmark} onChange={(e) => setOnlyBenchmark(e.target.checked)} /> 只看对标池</label>
+      </section>
+
+      <p className="count">当前显示 {visible.length} 条</p>
+
+      {visible.length === 0 ? (
+        <p className="empty">没有符合条件的条目。达标推送需要四项全达标（小众度 S/A + 好评较高 + 社区热度高且 90 天内有讨论 + 官网已核验），目前口碑与社区数据均为未核实，因此达标数可能为 0。</p>
+      ) : (
+        <div className="grid">
+          {visible.map((item) => {
+            const tier = computeTier(item);
+            return (
+              <article key={item.id} className="card">
+                <header>
+                  <h2>
+                    <a href={item.url} target="_blank" rel="noopener noreferrer">{item.merchant}</a>
+                  </h2>
+                  <span className={tier === "正式推送" ? "badge badge-ok" : "badge badge-lead"}>{tier}</span>
+                </header>
+                <p className="price">{item.priceText}</p>
+                {item.portsText ? <p className="meta">端口：{item.portsText}</p> : null}
+                <ul className="tags">
+                  <li>小众度：{item.nicheRating}级（对标 vps.soy）</li>
+                  <li>来源：{item.sourceType}</li>
+                  <li>核验：{item.verifyStatus}</li>
+                  <li>地区：{item.region}</li>
+                  {item.isBenchmark ? <li>对标池</li> : null}
+                </ul>
+                <p className="meta">
+                  关键词：{KW_LABELS.map(([k, label]) => `${label} ${item.kwDetail[k]}`).join(" · ")}
+                </p>
+                <p className="meta">好评：{item.reputationRating}{item.reputationNote ? `（${item.reputationNote}）` : ""}</p>
+                <p className="meta">
+                  社区热度：{item.communityHeat} · 最新讨论：{freshnessLabel(item.latestDiscussionDate)}
+                  {item.communitySources.length > 0 ? (
+                    <> · 来源：{item.communitySources.map((s, i) => (
+                      <span key={i}>{i > 0 ? "、" : ""}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></span>
+                    ))}</>
+                  ) : null}
+                </p>
+                <p className="meta">流量趋势：{item.trafficStatus} · Google 广告：{item.adsStatus}</p>
+                {item.riskNote ? <p className="risk">风险提示：{item.riskNote}</p> : null}
+                <p className="meta"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></p>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

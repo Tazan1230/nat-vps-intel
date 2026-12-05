@@ -1,0 +1,50 @@
+# 测试报告 — NAT VPS 情报中心（Vercel 版 v1）
+
+测试日期：2026-12-06（本地，Node v24.22.1 / npm 10.9.4 / Next.js 15.5.29）
+未做任何实际部署（无凭据），仅本地构建与冒烟。
+
+## 构建结果：PASS
+
+`npm install` 成功（29 个包），`npm run build` 成功，输出要点：
+
+- ✓ Compiled successfully in 8.8s
+- Linting and checking validity of types 通过
+- 路由：`/` 静态预渲染（105 kB First Load JS），`/api/refresh` 动态路由
+
+## 冒烟结果：PASS
+
+本地以 `CRON_SECRET=test-secret-123 PORT=3100 npm start` 启动生产构建后实测：
+
+| 检查项 | 结果 |
+| --- | --- |
+| GET `/` | HTTP 200，页面含「NAT VPS 情报中心」与统计区 |
+| 统计渲染 | 总收录 25 · 对标池 12 · 达标推送 0 · 线索池 25（与种子数据一致） |
+| 卡片渲染 | 25 张卡片，全部为「线索池」徽标，0 张「正式推送」（口碑/社区均为未核实，符合预期，未编造评级凑数） |
+| GET `/api/refresh` 无密钥 | HTTP 401 `{"ok":false,"error":"unauthorized"}` |
+| GET `/api/refresh` 错误密钥 | HTTP 401 |
+| GET `/api/refresh` 正确密钥 | HTTP 200，约 4 秒返回：checked 12（对标池商家），reachable 8，逐家给出 status/错误名 |
+
+refresh 可达性细节（实测快照，会随商家站点状态变化）：anyhk、miaomiao、
+hypernat、miku、wawo 等返回 200；vps.soy 对 HEAD 返回 404（计为可达，
+状态码如实报告）；kuxueyun 返回 403；akile.io 本次 fetch 失败（TypeError）；
+natseek、7inet、bigchick 本次未达（与此前官网抓取失败记录一致）。
+
+## 已知限制
+
+1. **无数据库**：v1 数据为静态 `data/intel.json`，更新靠改文件重新部署；
+   收藏、用户投递、自动入库未实现，README 已注明 Neon/Postgres 接入点。
+2. **refresh 不写数据**：只报告商家官网可达性，不抓取套餐、不更新价格，
+   返回的 `note` 字段已明示。
+3. **达标推送为 0**：所有条目的好评、社区热度、最新讨论日期均为未核实/null，
+   四项门槛（小众度 S/A + 好评较高 + 社区热度高且 90 天内有讨论 + 官网已核验）
+   无法满足；这是诚实状态，后续逐家补来源后自动生效，代码无需改。
+4. **流量趋势 / Google 广告**：无公开数据源，全部标「未核实」，未做量化筛选。
+5. **价格排序**：仅 13 条有 `priceMonthlyCny` 数值，其余为 null 排在末尾；
+   美元/港元价格未做汇率换算，只在 `priceText` 里保留原文。
+6. **免费试用筛选**：目前没有任何条目 `freeTrial = 是`（已核验商家均无或待核），
+   勾选后列表为空，页面空状态文案已说明。
+7. **域名未绑定**：960617.xyz 的绑定步骤已写进 README（Cloudflare DNS 加记录、
+   必须灰云 DNS only、Vercel Domains 添加等待验证），但实际部署与子域名选择
+   （根域名 vs www/自拟子域名）待用户决定与提供 Vercel 账号访问。
+8. **Vercel Hobby 商用限制**：免费版限个人非商用；Cloudflare 备选方案与
+   Workers 10ms CPU 限制已在 README 说明。
