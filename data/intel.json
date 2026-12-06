@@ -1299,22 +1299,27 @@
     "latestDiscussionDate": null,
     "merchant": "DuPay",
     "nicheRating": "未评级",
-    "offerText": "待核",
+    "offerText": "待核（服务已终止）",
     "portsText": "",
     "priceMonthlyCny": null,
-    "priceText": "待核（官网本次抓取失败；第三方称开卡 10/50 USDT 起，未核实）",
+    "priceText": "官网明示服务已终止（Service terminated），历史资费不再适用",
     "region": "其他",
     "reputationNote": "",
     "reputationRating": "未核实",
-    "riskNote": "仅第三方提及：USDT 充值、Visa/Master 多卡段，部分卡种需 KYC；第三方称曾有维护中断与跑路传闻（未核实）。官网域名与可达性待核，勿通过不明邀请链接注册",
-    "sourceType": "仅线索",
+    "riskNote": "官网明示 Service Termination；多源报道称 2025-11-30 终止全部服务（官网仅明示 terminated，日期为报道说法）。切勿注册付款，仅作风险情报收录",
+    "sourceType": "商家官网",
     "trafficStatus": "未核实",
-    "url": "https://dupay.com",
-    "verifyStatus": "仅线索",
+    "url": "https://dupay.one",
+    "verifyStatus": "官网已核验",
     "gateEvidence": {
       "offSiteReviews": [],
       "reputationDiscussions": [],
-      "dataSources": []
+      "dataSources": [
+        {
+          "name": "DuPay 官网终止页（2026-12-06 抓取明示 Service terminated）",
+          "url": "https://dupay.one"
+        }
+      ]
     }
   },
   {
@@ -1369,22 +1374,27 @@
     "latestDiscussionDate": null,
     "merchant": "OneKey Card",
     "nicheRating": "未评级",
-    "offerText": "待核",
+    "offerText": "待核（服务已停服）",
     "portsText": "",
     "priceMonthlyCny": null,
-    "priceText": "待核（第三方称最低充值 $30，未在官网卡产品页核实）",
+    "priceText": "官方帮助页明示卡服务已停服，历史资费不再适用",
     "region": "其他",
     "reputationNote": "",
     "reputationRating": "未核实",
-    "riskNote": "仅第三方提及：硬件钱包厂商 OneKey 的虚拟卡，USDT/USDC 充值；官网可达但卡产品费率页未核验",
-    "sourceType": "仅线索",
+    "riskNote": "官方帮助页（2026-12-01 更新）明示卡服务已于 2024 年 9 月停服；自 2026-10-30 起未提现余额收 10 USDC/月管理费。切勿注册付款，仅作风险情报收录",
+    "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://onekey.so",
-    "verifyStatus": "仅线索",
+    "verifyStatus": "官网已核验",
     "gateEvidence": {
       "offSiteReviews": [],
       "reputationDiscussions": [],
-      "dataSources": []
+      "dataSources": [
+        {
+          "name": "OneKey 官方卡停服公告（2026-12-06 抓取）",
+          "url": "https://help.onekey.so/en/articles/11461193-card-sunsetting-announcement"
+        }
+      ]
     }
   },
   {
@@ -1814,6 +1824,316 @@
       "offSiteReviews": [],
       "reputationDiscussions": [],
       "dataSources": []
+    }
+  },
+  {
+    "id": "v6vps",
+    "merchant": "v6vps",
+    "url": "https://v6vps.com/",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "A",
+    "priceText": "官网明示：HK KVM $2/月起（Nano 1核/512MB/3GB SSD/1TB）；LXC 容器官网首页未标价（社区记录约 $0.48/月，待核）",
+    "priceMonthlyCny": null,
+    "portsText": "共享 IPv4，仅映射 1 个 SSH 入站端口；独立 IPv4 加购 $1/月（官网明示）",
+    "kwDetail": {
+      "vps": "是",
+      "nat": "是",
+      "hk": "是",
+      "portForward": "是",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "NodeSeek 用户体验褒贬不一：有测速约 150Mbps、晚高峰可用的记录，也有部分地区限速与 IPv6 断联反馈（见门闸②原帖），不足以定好评较高",
+    "communityHeat": "未核实",
+    "communitySources": [
+      {
+        "name": "NodeSeek [NQ] v6vps HK-NAT Nano (2026-11-07)",
+        "url": "https://www.nodeseek.com/post-1047330-1"
+      },
+      {
+        "name": "NodeSeek [NQ+TQ留档]V6VPS_HK (2026-11-13)",
+        "url": "https://www.nodeseek.com/post-1050216-1"
+      },
+      {
+        "name": "NodeSeek 求推荐移动有哪些V6快乐机 (约2026-11-14)",
+        "url": "https://www.nodeseek.com/post-1052129-1"
+      },
+      {
+        "name": "NodeSeek V6VPS HK IPV6 断联 (约2026-11-29)",
+        "url": "https://www.nodeseek.com/post-1087421-1"
+      }
+    ],
+    "latestDiscussionDate": "2026-11-29",
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "官网明示：开通后一般不退款（72 小时内商家原因除外）；出站 25 端口封禁；支付宝通道费不退、USDT 不退款",
+    "isBenchmark": false,
+    "region": "HK",
+    "category": "vps-nat",
+    "offerText": "待核（社区帖提及 8 折码，官网首页未明示）",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "NodeSeek [NQ] v6vps HK-NAT Nano (2026-11-07)",
+          "url": "https://www.nodeseek.com/post-1047330-1"
+        },
+        {
+          "name": "NodeSeek [NQ+TQ留档]V6VPS_HK (2026-11-13)",
+          "url": "https://www.nodeseek.com/post-1050216-1"
+        }
+      ],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek 求推荐移动有哪些V6快乐机 (约2026-11-14)",
+          "url": "https://www.nodeseek.com/post-1052129-1"
+        },
+        {
+          "name": "NodeSeek V6VPS HK IPV6 断联 (约2026-11-29)",
+          "url": "https://www.nodeseek.com/post-1087421-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "v6vps 官网 v6vps.com（2026-12-06 抓取明示 KVM 价格）",
+          "url": "https://v6vps.com/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lowendcloud",
+    "merchant": "LowEndCloud",
+    "url": "https://www.lowend.cloud/vps",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "未评级",
+    "priceText": "官网明示：HK-Micro ¥1.90/月（1核/512MB/5GB/500GB）；HK-Nano ¥3.90/月",
+    "priceMonthlyCny": 1.9,
+    "portsText": "官网称 IPv4 端口映射（具体端口数待核）",
+    "kwDetail": {
+      "vps": "是",
+      "nat": "是",
+      "hk": "是",
+      "portForward": "是",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅门闸③过（官网可打开且明示价格）；无合格站外用户实测与社区口碑讨论，留内部核验池",
+    "isBenchmark": false,
+    "region": "HK",
+    "category": "vps-nat",
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "LowEndCloud 官网 VPS 页（2026-12-06 抓取明示 HK 价格）",
+          "url": "https://www.lowend.cloud/vps"
+        }
+      ]
+    }
+  },
+  {
+    "id": "vcc-pinkcard",
+    "merchant": "Pink Card",
+    "url": "https://www.pinkcard.cc/en/",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "未评级",
+    "priceText": "官网明示：最低面额 $50；开卡费 $10 + 服务费 3%；激活后每笔 $1、月费 $2.50（从余额扣）",
+    "priceMonthlyCny": null,
+    "portsText": "",
+    "kwDetail": {
+      "vps": "待核",
+      "nat": "待核",
+      "hk": "待核",
+      "portForward": "待核",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅门闸③过；站外测评与社区口碑讨论未找到独立来源（搜索结果均为商家自述），留内部核验池；官网明示未用余额不可退",
+    "isBenchmark": false,
+    "region": "其他",
+    "category": "vcc",
+    "offerText": "官网明示：邀请双方各 $2.5",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "Pink Card 官网（2026-12-06 抓取明示费率）",
+          "url": "https://www.pinkcard.cc/en/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ai-zz",
+    "merchant": "ZZ公益站",
+    "url": "https://zz.7myz.cn/",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "未评级",
+    "priceText": "官网文档明示：按实际 Token 扣费，GPT6.2 分组倍率 1.0，具体倍率以控制台为准；公开页无逐 Token 价表",
+    "priceMonthlyCny": null,
+    "portsText": "",
+    "kwDetail": {
+      "vps": "待核",
+      "nat": "待核",
+      "hk": "待核",
+      "portForward": "待核",
+      "freeTrial": "是"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅门闸③过；无独立实测与使用口碑（linux.do 为站长自推帖），留内部核验池；/v1 为 API 端点，浏览器直接打开出现重定向循环（站点侧现象）",
+    "isBenchmark": false,
+    "region": "其他",
+    "category": "ai-relay",
+    "offerText": "官网文档明示：经 Linux.do 登录注册送 5 额度；邮箱注册初始额度 0，需绑 Linux.do 后调用",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "ZZ公益站接入文档（2026-12-06 浏览器只读核验明示额度与倍率）",
+          "url": "https://zz.7myz.cn/docs/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ai-wanfeng",
+    "merchant": "大wang api.wanfeng.me",
+    "url": "https://api.wanfeng.me/",
+    "sourceType": "仅线索",
+    "verifyStatus": "仅线索",
+    "nicheRating": "未评级",
+    "priceText": "待核（官网可打开但未明示价格与赠额；V2EX 站长帖称倍率 0.06x 起，未核实）",
+    "priceMonthlyCny": null,
+    "portsText": "",
+    "kwDetail": {
+      "vps": "待核",
+      "nat": "待核",
+      "hk": "待核",
+      "portForward": "待核",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅站长自推帖与领赠留言，无独立实测与使用口碑，留内部核验池",
+    "isBenchmark": false,
+    "region": "其他",
+    "category": "ai-relay",
+    "offerText": "待核（帖称注册留言赠 2 刀、后称 5 刀，官网未明示）",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
+  },
+  {
+    "id": "ai-gptzzz",
+    "merchant": "GPTZZZ",
+    "url": "https://gptzzz.ai/",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "未评级",
+    "priceText": "官网明示：分组倍率 0.1x–0.7x，¥1=$1，单笔 ¥10 起，余额可退",
+    "priceMonthlyCny": null,
+    "portsText": "",
+    "kwDetail": {
+      "vps": "待核",
+      "nat": "待核",
+      "hk": "待核",
+      "portForward": "待核",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅门闸③过；无独立实测与使用口碑，留内部核验池",
+    "isBenchmark": false,
+    "region": "其他",
+    "category": "ai-relay",
+    "offerText": "待核（V2EX 帖称注册送 ¥8，官网首页未明示）",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "GPTZZZ 官网（2026-12-06 抓取明示倍率）",
+          "url": "https://gptzzz.ai/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "ai-newape",
+    "merchant": "Newape.AI",
+    "url": "https://newape.ai",
+    "sourceType": "商家官网",
+    "verifyStatus": "官网已核验",
+    "nicheRating": "未评级",
+    "priceText": "官网明示完整模型价表、按量付费（具体以官网价表为准）",
+    "priceMonthlyCny": null,
+    "portsText": "",
+    "kwDetail": {
+      "vps": "待核",
+      "nat": "待核",
+      "hk": "待核",
+      "portForward": "待核",
+      "freeTrial": "待核"
+    },
+    "reputationRating": "未核实",
+    "reputationNote": "",
+    "communityHeat": "未核实",
+    "communitySources": [],
+    "latestDiscussionDate": null,
+    "trafficStatus": "未核实",
+    "adsStatus": "未核实",
+    "riskNote": "仅门闸③过；无独立实测与使用口碑，留内部核验池",
+    "isBenchmark": false,
+    "region": "其他",
+    "category": "ai-relay",
+    "offerText": "待核（帖称充 $3 激活+回帖赠 $5 福袋，官网未明示免费注册额度）",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "Newape.AI 官网（2026-12-06 抓取明示价表）",
+          "url": "https://newape.ai"
+        }
+      ]
     }
   }
 ]
