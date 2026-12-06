@@ -70,6 +70,7 @@ h1 { font-size: 28px; margin: 0 0 8px; }
 .badge-corr-multi { color: var(--ok); font-weight: 600; }
 .badge-corr-single { color: var(--fg); }
 .badge-corr-none { color: var(--muted); }
+.badge-gate { color: var(--ok); font-weight: 600; }
 .price { font-weight: 600; margin: 8px 0 4px; }
 .meta { color: var(--muted); font-size: 13px; margin: 4px 0; word-break: break-all; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0; }

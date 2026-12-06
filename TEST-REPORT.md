@@ -88,3 +88,17 @@ natseek、7inet、bigchick 本次未达（与此前官网抓取失败记录一�
 | 过期丢弃 | 0 条（46 条 latestDiscussionDate 均为 null，未误丢；统计区不显示「过期丢弃」） |
 | 条目数 | 丢弃前 46 → 丢弃后 46（页签计数：全部 46 / VPS·NAT 25 / VCC 10 / AI 11；卡片 46 张） |
 | GET `/api/refresh` 无密钥 | HTTP 401（与改动前一致） |
+
+## 三道门闸验收（2026-12-06）
+
+改动：新增三道门闸验收规则，全部通过才展示，未通过的一概不收录（只留内部核验池）。`lib/types.ts` 新增 `GateEvidence`（offSiteReviews 站外用户测评 / reputationDiscussions 站内口碑讨论 / dataSources 真实数据来源）与 `computeGates`：gate1 = 站外测评 ≥1；gate2 = 站内口碑讨论 ≥1；gate3 = 数据来源 ≥1 且官网已核验；riskNote 含灵车/暂停/跑路/风评不一/已过期任一风险标记的直接不通过。`data/intel.json` 46 条全部补空 `gateEvidence`（未填任何证据，等后续调研逐家补）。UI：列表只展示通过门闸的条目；统计区显示「已收录 / 核验中未展示」（对标池/达标推送/线索池按通过子集计算）；板块页签只计通过数；板块通过数为 0 时显示「本板块暂无通过三道门闸核验的商家，核验中 N 家」；通过卡片带测评✓/口碑✓/数据✓徽标与三道门闸证据链接。原筛选/排序/层级逻辑在通过子集上继续生效。`computeTier` 与既有数据值未改动。
+
+| 检查项 | 结果 |
+| --- | --- |
+| `npm run build` | PASS（`/` 静态预渲染、`/api/refresh` 动态路由） |
+| GET `/` | HTTP 200 |
+| 已收录 / 核验中未展示 | 0 / 46（46 条 gateEvidence 均为空，诚实状态，未编造证据） |
+| 页签计数 | 全部（0）/ VPS·NAT（0）/ VCC 虚拟卡（0）/ AI 中转站（0），只计通过数 |
+| 空状态 | 「本板块暂无通过三道门闸核验的商家，核验中 46 家」在页面中；卡片 0 张 |
+| 风险标记 | 6 条 riskNote 带风险标记（酷雪云、natseek、DCI、edgeNAT、WildCard 野卡、DuPay），即使补证据也不通过 |
+| GET `/api/refresh` 无密钥 | HTTP 401（与改动前一致） |

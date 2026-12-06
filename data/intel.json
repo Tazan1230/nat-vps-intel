@@ -36,7 +36,27 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "NodeSeek [NQ] vps.soy SG nat留档",
+          "url": "https://www.nodeseek.com/post-1102613-1"
+        }
+      ],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek 有没有用vps.soy深港ix的，是不是挂了",
+          "url": "https://www.nodeseek.com/post-1055558-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "vps.soy official site",
+          "url": "https://vps.soy"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -66,7 +86,17 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "anyhk.net official site",
+          "url": "https://anyhk.net/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -96,7 +126,17 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "miaomiao.moe official site",
+          "url": "https://miaomiao.moe/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -126,7 +166,12 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -156,7 +201,35 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "NodeSeek Akile LAXLite-Mini 15.99¥/月",
+          "url": "https://www.nodeseek.com/post-1066551-1"
+        },
+        {
+          "name": "NodeSeek Akile TWHinet-Mini-NAT 留档",
+          "url": "https://www.nodeseek.com/post-1035137-1"
+        }
+      ],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek 留了1个AKile 澳门 MOLite-One还是很实用的",
+          "url": "https://www.nodeseek.com/post-1066000-1"
+        },
+        {
+          "name": "NodeSeek akile 审核过了是不是就要打钱了",
+          "url": "https://www.nodeseek.com/post-988738-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "AkileCloud official site (akile.io)",
+          "url": "https://akile.io/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -186,7 +259,17 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "HyperNAT official site + store (特惠专区)",
+          "url": "https://hypernat.com/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -216,7 +299,17 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "Miku Network official site (mikucloud.co)",
+          "url": "https://mikucloud.co/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -246,7 +339,31 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "NodeSeek NQ-WAWO HK-Simple-2G-47 年付59¥ 自用留档",
+          "url": "https://www.nodeseek.com/post-1061636-1"
+        }
+      ],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek wawo zouter v6vps datawave有坛友对比移动v6哪家更快乐吗？",
+          "url": "https://www.nodeseek.com/post-1051171-1"
+        },
+        {
+          "name": "NodeSeek wawo风险提醒",
+          "url": "https://www.nodeseek.com/post-997016-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "哇沃主机 official site + store (wawo.wiki)",
+          "url": "https://wawo.wiki/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -276,7 +393,17 @@
     "isBenchmark": true,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "globalvm.top official site",
+          "url": "https://globalvm.top/"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -306,7 +433,12 @@
     "isBenchmark": true,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -336,7 +468,12 @@
     "isBenchmark": true,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -366,7 +503,12 @@
     "isBenchmark": true,
     "region": "国内",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -396,7 +538,12 @@
     "isBenchmark": false,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -426,7 +573,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -456,7 +608,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -486,7 +643,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -516,7 +678,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -546,7 +713,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -576,7 +748,12 @@
     "isBenchmark": false,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -606,7 +783,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -636,7 +818,12 @@
     "isBenchmark": false,
     "region": "其他",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -666,7 +853,12 @@
     "isBenchmark": false,
     "region": "国内",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -696,7 +888,31 @@
     "isBenchmark": false,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "NodeSeek [NQ自测留档]bytevirt VPS-2048-KVM-HK",
+          "url": "https://www.nodeseek.com/post-1046640-1"
+        },
+        {
+          "name": "NodeSeek bytevirt sg 3.5$",
+          "url": "https://www.nodeseek.com/post-1052505-1"
+        }
+      ],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek ByteVirt TW Hinet 这一款 IP 质量怎么样",
+          "url": "https://www.nodeseek.com/post-1043819-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "ByteVirt official NAT-LXC store page",
+          "url": "https://www.bytevirt.com/store/nat-lxc"
+        }
+      ]
+    }
   },
   {
     "reputationRating": "未核实",
@@ -726,7 +942,12 @@
     "isBenchmark": false,
     "region": "国内",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "reputationRating": "未核实",
@@ -756,7 +977,12 @@
     "isBenchmark": false,
     "region": "HK",
     "category": "vps-nat",
-    "offerText": ""
+    "offerText": "",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -786,7 +1012,17 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://vcc.io/",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "Vcc.io 官网首页（官方费率）",
+          "url": "https://vcc.io/"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -816,7 +1052,17 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://rdvcc.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "RDVCC 官网首页（官方费率）",
+          "url": "https://rdvcc.com"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -846,7 +1092,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://79card.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -876,7 +1127,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://funpayfi.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -906,7 +1162,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://ueepay.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -936,7 +1197,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://mxk8.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -966,7 +1232,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://bewildcard.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -996,7 +1267,12 @@
     "sourceType": "仅线索",
     "trafficStatus": "未核实",
     "url": "https://dupay.com",
-    "verifyStatus": "仅线索"
+    "verifyStatus": "仅线索",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1026,7 +1302,12 @@
     "sourceType": "仅线索",
     "trafficStatus": "未核实",
     "url": "https://vcard.com",
-    "verifyStatus": "仅线索"
+    "verifyStatus": "仅线索",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1056,7 +1337,12 @@
     "sourceType": "仅线索",
     "trafficStatus": "未核实",
     "url": "https://onekey.so",
-    "verifyStatus": "仅线索"
+    "verifyStatus": "仅线索",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1086,7 +1372,17 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://yatui.cc/",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "鸭腿API中转站官网 yatui.cc（2026-12-06 抓取确认可打开）",
+          "url": "https://yatui.cc/"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1116,7 +1412,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://yunwuai.cc/",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1146,7 +1447,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://token4research.cn",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1176,7 +1482,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://api.apichatgpt.org",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1206,7 +1517,22 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://api2d.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "华为云开发者社区博主帖《高并发 API 中转站怎么选？从一次 2026 年会员日故障复盘六家服务的架构承载力》",
+          "url": "https://bbs.huaweicloud.com/blogs/516717"
+        }
+      ],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "API2D 官网 api2d.com（2026-12-06 抓取确认可打开）",
+          "url": "https://api2d.com"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1236,7 +1562,22 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://packyapi.com/",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [
+        {
+          "name": "NodeSeek 帖《大佬们，现在有没有稳一点的全模型 API 上游推荐？》",
+          "url": "https://www.nodeseek.com/post-1058074-1"
+        }
+      ],
+      "dataSources": [
+        {
+          "name": "PackyAPI 官网 packyapi.com（2026-12-06 抓取确认可打开，页面标注 Updated 2026-12-05）",
+          "url": "https://packyapi.com/"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1266,7 +1607,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://cubence.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1296,7 +1642,17 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://302.ai/",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "302.AI 官网 302.ai（2026-12-06 抓取确认可打开）",
+          "url": "https://302.ai/"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1326,7 +1682,26 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://aihubmix.com",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [
+        {
+          "name": "掘金用户帖《30 路 DeepSeek 并行跑 5 个项目：多 Agent 开发架构的算力路由与 API 踩坑复盘》（作者 Acorner-VJ）",
+          "url": "https://juejin.cn/post/7713616999759659050"
+        },
+        {
+          "name": "华为云开发者社区博主帖《高并发 API 中转站怎么选？从一次 2026 年会员日故障复盘六家服务的架构承载力》",
+          "url": "https://bbs.huaweicloud.com/blogs/516717"
+        }
+      ],
+      "reputationDiscussions": [],
+      "dataSources": [
+        {
+          "name": "AIHubMix 官网 aihubmix.com（2026-12-06 抓取确认可打开）",
+          "url": "https://aihubmix.com/"
+        }
+      ]
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1356,7 +1731,12 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://tokeness.ai",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   },
   {
     "adsStatus": "未核实",
@@ -1386,6 +1766,11 @@
     "sourceType": "商家官网",
     "trafficStatus": "未核实",
     "url": "https://agentrouter.org",
-    "verifyStatus": "官网已核验"
+    "verifyStatus": "官网已核验",
+    "gateEvidence": {
+      "offSiteReviews": [],
+      "reputationDiscussions": [],
+      "dataSources": []
+    }
   }
 ]

@@ -5,6 +5,7 @@ import {
   computeTier,
   computeStats,
   computeCorroboration,
+  computeGates,
   compareRecommended,
   isExpired,
   CATEGORY_LABELS,
@@ -44,6 +45,16 @@ function freshnessLabel(date: string | null): string {
   return date;
 }
 
+function GateEvidenceLinks({ label, sources }: { label: string; sources: IntelItem["gateEvidence"]["offSiteReviews"] }) {
+  return (
+    <span>
+      {label}：{sources.map((s, i) => (
+        <span key={i}>{i > 0 ? "、" : ""}<a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a></span>
+      ))}
+    </span>
+  );
+}
+
 export default function IntelExplorer({ items }: { items: IntelItem[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<CategoryFilter>("全部");
@@ -52,8 +63,6 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
   const [onlyFreeTrial, setOnlyFreeTrial] = useState(false);
   const [onlyBenchmark, setOnlyBenchmark] = useState(false);
   const [sort, setSort] = useState<SortMode>("recommended");
-
-  const stats = useMemo(() => computeStats(items), [items]);
 
   // Freshness discard: known latest-discussion dates older than 60 days are
   // excluded from the listing entirely; unknown (null) dates are kept.
@@ -67,20 +76,44 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
     return { freshItems: fresh, expiredCount: expired };
   }, [items]);
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<CategoryFilter, number> = {
-      "全部": freshItems.length,
+  // Three-gate acceptance: only items passing ALL gates （站外用户测评 +
+  // 站内口碑讨论 + 真实数据来源， and no explicit risk flag) are listed.
+  // Everything else stays in the internal verification pool, unshown.
+  const { passedItems, gateHiddenCount, hiddenByCategory } = useMemo(() => {
+    const passed: IntelItem[] = [];
+    const hidden: Record<CategoryFilter, number> = {
+      "全部": 0,
       "vps-nat": 0,
       vcc: 0,
       "ai-relay": 0,
     };
-    for (const item of freshItems) counts[item.category] += 1;
-    return counts;
+    for (const item of freshItems) {
+      if (computeGates(item).passed) {
+        passed.push(item);
+      } else {
+        hidden["全部"] += 1;
+        hidden[item.category] += 1;
+      }
+    }
+    return { passedItems: passed, gateHiddenCount: hidden["全部"], hiddenByCategory: hidden };
   }, [freshItems]);
+
+  const stats = useMemo(() => computeStats(passedItems), [passedItems]);
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryFilter, number> = {
+      "全部": passedItems.length,
+      "vps-nat": 0,
+      vcc: 0,
+      "ai-relay": 0,
+    };
+    for (const item of passedItems) counts[item.category] += 1;
+    return counts;
+  }, [passedItems]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = freshItems.filter((item) => {
+    const filtered = passedItems.filter((item) => {
       if (category !== "全部" && item.category !== category) return false;
       if (q) {
         const hay = `${item.merchant} ${item.url} ${item.priceText} ${item.riskNote} ${item.offerText}`.toLowerCase();
@@ -111,12 +144,13 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
       });
     }
     return sorted;
-  }, [freshItems, query, category, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
+  }, [passedItems, query, category, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
 
   return (
     <div>
       <section className="stats" aria-label="统计">
-        <div className="stat"><strong>{stats.total}</strong><span>总收录</span></div>
+        <div className="stat"><strong>{passedItems.length}</strong><span>已收录</span></div>
+        <div className="stat"><strong>{gateHiddenCount}</strong><span>核验中未展示</span></div>
         <div className="stat"><strong>{stats.benchmark}</strong><span>对标池</span></div>
         <div className="stat"><strong>{stats.qualified}</strong><span>达标推送</span></div>
         <div className="stat"><strong>{stats.leadPool}</strong><span>线索池</span></div>
@@ -165,7 +199,9 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
 
       <p className="count">当前显示 {visible.length} 条</p>
 
-      {visible.length === 0 ? (
+      {categoryCounts[category] === 0 ? (
+        <p className="empty">本板块暂无通过三道门闸核验的商家，核验中 {hiddenByCategory[category]} 家。三道门闸：站外用户测评（非第三方营销博主）、站内用户口碑讨论、真实数据来源，全部通过才收录展示。</p>
+      ) : visible.length === 0 ? (
         <p className="empty">没有符合条件的条目。达标推送需要四项全达标（小众度 S/A + 好评较高 + 社区热度高且 90 天内有讨论 + 官网已核验），目前口碑与社区数据均为未核实，因此达标数可能为 0。</p>
       ) : (
         <div className="grid">
@@ -180,6 +216,9 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
                   </h2>
                   <span className="badges">
                     <span className="badge badge-cat">{CATEGORY_LABELS[item.category]}</span>
+                    <span className="badge badge-gate">测评✓</span>
+                    <span className="badge badge-gate">口碑✓</span>
+                    <span className="badge badge-gate">数据✓</span>
                     <span className={CORROBORATION_BADGE_CLASS[corroboration]}>{corroboration}</span>
                     <span className={tier === "正式推送" ? "badge badge-ok" : "badge badge-lead"}>{tier}</span>
                   </span>
@@ -207,6 +246,9 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
                   ) : null}
                 </p>
                 <p className="meta">流量趋势：{item.trafficStatus} · Google 广告：{item.adsStatus}</p>
+                <p className="meta">
+                  三道门闸证据：<GateEvidenceLinks label="站外测评" sources={item.gateEvidence.offSiteReviews} /> · <GateEvidenceLinks label="站内口碑" sources={item.gateEvidence.reputationDiscussions} /> · <GateEvidenceLinks label="数据来源" sources={item.gateEvidence.dataSources} />
+                </p>
                 {item.riskNote ? <p className="risk">风险提示：{item.riskNote}</p> : null}
                 <p className="meta"><a href={item.url} target="_blank" rel="noopener noreferrer">{item.url}</a></p>
               </article>

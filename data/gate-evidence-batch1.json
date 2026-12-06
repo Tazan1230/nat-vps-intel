@@ -1,0 +1,430 @@
+[
+  {
+    "failReasons": [],
+    "gate1": [
+      {
+        "date": "2026-12-03",
+        "name": "NodeSeek [NQ] vps.soy SG nat留档",
+        "note": "Genuine user test post with full hardware/IP quality reports (KVM, 363MB RAM, LeaseWeb SG, streaming unlock results, port 25 blocked). Neutral archive without praise/criticism, but it is a real user-run benchmark, so it qualifies as gate1 test evidence (not as positive reputation).",
+        "url": "https://www.nodeseek.com/post-1102613-1"
+      }
+    ],
+    "gate2": [
+      {
+        "date": "2026-11-16",
+        "name": "NodeSeek 有没有用vps.soy深港ix的，是不是挂了",
+        "note": "Original community thread (~20 days before 2026-12-06 crawl) with multiple users reporting outage experience (site down, two outages in two weeks). This is a genuine user reputation/experience discussion, albeit negative-leaning; qualifies for gate2. The post-1064675-1 purchase mention ('买的vps.soy 11多一个月') is too weak to count on its own.",
+        "url": "https://www.nodeseek.com/post-1055558-1"
+      }
+    ],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "vps.soy official site",
+        "note": "Fetched live 2026-12-06: HTTP 200, lists plans with pricing (云服务器 ￥30/实例起, 轻量服务器 ￥10起, 虚拟主机 ￥2起) and regions.",
+        "url": "https://vps.soy"
+      }
+    ],
+    "merchant": "vps.soy",
+    "verdict": "pass"
+  },
+  {
+    "failReasons": [
+      "gate1: no qualifying genuine user review/test within 2 months — found only a GitHub Gist promotional roundup and a vpszhijia marketing blog (193 days old, affiliate-style); NodeSeek results are trade/sale posts, not tests",
+      "gate2: no user reputation discussion within 2 months — recent NodeSeek posts are buy/sell trade listings only; aggregator roundups (NAT合集) do not count"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "miaomiao.moe official site",
+        "note": "Fetched live 2026-12-06: HTTP 200, WHMCS store listing product lines (HKIDC/JPIDC/DEIDC VPS, HKBN/HKT/HGC/HiNet NAT). Homepage shows no prices; pricing is in store pages. Counts as a real official data source, with that caveat.",
+        "url": "https://miaomiao.moe/"
+      }
+    ],
+    "merchant": "喵云 miaomiao.moe",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1: genuine NodeSeek user tests exist (e.g. post-152260-1, post-157207-1) but all from 2024, older than the 2-month cutoff; recent GitHub guide is marketing/affiliate content",
+      "gate2: no recent community reputation discussion found; only old posts and aggregator mentions",
+      "gate3: official site https://kuxueyun.com/ returned HTTP 403 to fetch on 2026-12-06, so pricing/plans could not be re-confirmed live"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [],
+    "merchant": "酷雪云 kuxueyun.com",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1: NodeSeek user tests exist (朝鲜/南极 NAT 测评) but from 2023, far older than the 2-month cutoff; nothing recent",
+      "gate2: no recent community reputation discussion found; only a one-line entry in the NAT商家合集 roundup"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "globalvm.top official site",
+        "note": "Fetched live 2026-12-06: HTTP 200, WHMCS store listing WARP NAT product categories by region. Homepage shows no prices. Counts as official data source with that caveat.",
+        "url": "https://globalvm.top/"
+      }
+    ],
+    "merchant": "GlobalVM globalvm.top",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1: no genuine user review/test found — only aggregator roundups and a personal blog mention (wenlei.top, undated)",
+      "gate2: no community reputation discussion found — only one-line entries in NAT商家合集 roundups and mirrors"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "anyhk.net official site",
+        "note": "Fetched live 2026-12-06: HTTP 200, states pricing (¥5.83/月起, HK ¥14.17起, TW ¥40.75起, US ¥19.92起, FR ¥5.83起), 15 nodes, maintenance announcement dated 2026-10-18.",
+        "url": "https://anyhk.net/"
+      }
+    ],
+    "merchant": "anyhk.net",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 fail: no genuine user test/review dated on/after 2026-10-06 found. Only older or marketing sources: VPS小白 blog test (2023-09-11, blogger with coupons), VPSLOG test record (2024-02-09, affiliate links), NodeSeek 'hkt商宽 港新日美欧 互联手测' (2025-05-04, before cutoff).",
+      "gate2 fail: no user reputation discussion dated on/after 2026-10-06 found. LINUX DO thread 'hypernat.com 是个什么样的商家？' is ~108 days old (~2026-08, before cutoff); NodeSeek HyperNAT threads found are 2024-2025. The NodeSeek NAT merchant collection (updated 2026-09) merely lists hypernat.com with '19.9元/月起' — an aggregator listing, not reputation discussion, and before cutoff."
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "HyperNAT official site + store (特惠专区)",
+        "note": "Fetched live 2026-12-06: homepage and store page (hypernat.com/index.php?rp=/store/sp-offer) load and state plans/specs (2 Cores, 512MB RAM, 10GB enterprise NVMe, 100Mbps / 300Mbps, unlimited traffic, 1 shared native IPv4 with 20 ports, 1 non-native IPv6, 1 backup + 1 snapshot; HKBNes/HKT lines). Price numerals were NOT present in the text-fetch output, so no specific price is claimed from this fetch.",
+        "url": "https://hypernat.com/"
+      }
+    ],
+    "merchant": "HyperNAT hypernat.com",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 fail: no genuine user test/review dated on/after 2026-10-06 found. Only the 2023 NodeSeek promo post 'Mikucloud全线产品优惠6到7折优惠，带测评' (融合怪 script version 2023.09.22, merchant discount codes) and old blogger reviews (e.g. 老刘博客 HGC review, ~2022). A personal blog updated 2026-11-04 mentions having bought a MikuCloud HK plan years earlier but contains no test data and is blogger recommendation content, excluded by the gate rules. Note: many 'Mkcloud' (mkcloud.net) results are a DIFFERENT merchant and were excluded.",
+      "gate2 fail: no user reputation/experience discussion dated on/after 2026-10-06 found. NodeSeek post-1050219-1 '到底有多少二次元asn和商家？' (~23 days before 2026-12-06) only lists 'mikucloud.co, AS211759, 主营港台vps' in an ASN trivia thread — no user experience or reputation content. The NodeSeek NAT merchant collection merely lists the URL/starting price."
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "Miku Network official site (mikucloud.co)",
+        "note": "Fetched live 2026-12-06: site loads, states AS211759 since 2022, product lines across Hong Kong and Taiwan (cloud servers, broadband VDS, NAT instances, high-bandwidth ports), HKG Pro line, and a 'Products & Pricing' page directing to the store. Concrete price numerals / per-plan specs were NOT present in the text-fetch output, so no specific price is claimed from this fetch.",
+        "url": "https://mikucloud.co/"
+      }
+    ],
+    "merchant": "Miku mikucloud.co",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [],
+    "gate1": [
+      {
+        "date": "2026-11-18",
+        "name": "NodeSeek NQ-WAWO HK-Simple-2G-47 年付59¥ 自用留档",
+        "note": "Genuine user self-test post ('自用留档') with full hardware quality + IP quality reports dated 2026-11-18 00:07 CST (KVM, 2 cores, 1.9GB RAM, Sysbench/GB5/fio data, streaming unlock results, NodeQuality link). Not a sponsored/marketing post.",
+        "url": "https://www.nodeseek.com/post-1061636-1"
+      }
+    ],
+    "gate2": [
+      {
+        "date": "2026-11-14",
+        "name": "NodeSeek wawo zouter v6vps datawave有坛友对比移动v6哪家更快乐吗？",
+        "note": "Original community comparison discussion; page shows '22days ago' at the 2026-12-06 crawl (~2026-11-14). Users compare wawo vs zouter/akile from personal use (e.g. one user ranks periods: '全盛时期…akile>zouter>wawo', '现在恢复期…zouter>wawo>akile'). Genuine user reputation discussion, mixed/neutral leaning for wawo.",
+        "url": "https://www.nodeseek.com/post-1051171-1"
+      },
+      {
+        "date": "2026-10-21",
+        "name": "NodeSeek wawo风险提醒",
+        "note": "Community thread ('46days ago' at 2026-12-06 crawl, ~2026-10-21) relaying the merchant notice that it does not encourage Push/secondary trading and may forcibly refund/recycle low-price plans, with user replies reacting (e.g. '能用一天是一天'). Counts as in-community reputation/risk discussion; note it is risk-negative for wawo.",
+        "url": "https://www.nodeseek.com/post-997016-1"
+      }
+    ],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "哇沃主机 official site + store (wawo.wiki)",
+        "note": "Fetched live 2026-12-06: homepage and store pages (e.g. HkPis-Kvm-A組, title '方案規格與價格') load and state plan specs (1vcpu/512M/10G SSD/500GB, 1vcpu/1024M/1000GB, 2vcpu/2048M/20G/2000GB; standard/peak rates; SLA 99%; TOS incl. IP-block ticket rule). Price numerals were NOT present in the text-fetch output, so no specific price is claimed from this fetch.",
+        "url": "https://wawo.wiki/"
+      }
+    ],
+    "merchant": "哇沃 wawo.wiki",
+    "verdict": "pass"
+  },
+  {
+    "failReasons": [],
+    "gate1": [
+      {
+        "date": "2026-11-19",
+        "name": "NodeSeek Akile LAXLite-Mini 15.99¥/月",
+        "note": "Genuine user test archive with hardware + IP quality reports dated 2026-11-19 23:25 CST (KVM, Xeon Gold 6138 1 core, 1.9GB RAM, GB5/fio data, AS61112 AkileCloud Network IPv6, streaming unlock results, NodeQuality link).",
+        "url": "https://www.nodeseek.com/post-1066551-1"
+      },
+      {
+        "date": "2026-11-06",
+        "name": "NodeSeek Akile TWHinet-Mini-NAT 留档",
+        "note": "Genuine user test archive dated 2026-11-06 10:39 CST (KVM, E5-2690 v3 1 core, 973MB RAM, TW native IP, IP quality + NodeQuality/TcpQuality links). User's own comment is negative ('才发现还有一个吃灰的垃圾 hinet'), which supports it being an independent user post, not marketing.",
+        "url": "https://www.nodeseek.com/post-1035137-1"
+      }
+    ],
+    "gate2": [
+      {
+        "date": "2026-11-19",
+        "name": "NodeSeek 留了1个AKile 澳门 MOLite-One还是很实用的",
+        "note": "User experience post (search index: last updated 17 days before 2026-12-06, ~2026-11-19; the fetched page itself shows no absolute date). User kept an Akile Macau MOLite-One (69.99r/year, 5Gbps, 1TB) and reports 'YouTube原生无广告，当日常电视看了' — a genuine positive user experience share in the community.",
+        "url": "https://www.nodeseek.com/post-1066000-1"
+      },
+      {
+        "date": "2026-10-17",
+        "name": "NodeSeek akile 审核过了是不是就要打钱了",
+        "note": "Community discussion ('50days ago' at 2026-12-06 crawl; embedded image path dated 2026/10/17). Users discuss Akile audit/withdrawal delays; OP says '他家的la pro 偷偷换线路了就没意思了' and plans to move to another provider — genuine reputation discussion, negative-leaning.",
+        "url": "https://www.nodeseek.com/post-988738-1"
+      }
+    ],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "AkileCloud official site (akile.io)",
+        "note": "Fetched live 2026-12-06: homepage loads and states a pricing table, e.g. MOLite-Mini 1 Core/1024M/10GB/2500G per month at 24.99CNY/Month, MOLite-Starter 43.74CNY/Month, JPIIJ-Lite 24.99CNY/Month, plus high-bandwidth/streaming-unlock positioning. Pricing and plans are directly verifiable on the official page.",
+        "url": "https://akile.io/"
+      }
+    ],
+    "merchant": "AkileCloud akile.io",
+    "verdict": "pass"
+  },
+  {
+    "failReasons": [],
+    "gate1": [
+      {
+        "date": "2026-11-11",
+        "name": "NodeSeek [NQ自测留档]bytevirt VPS-2048-KVM-HK",
+        "note": "Genuine user self-test archive with hardware + IP quality reports dated 2026-11-11 17:35 CST (2 cores, 2GB RAM, 20GB SSD, 1.5TB @ 500Mbps, uptime 21 days, GB5/fio data, streaming unlock results, NodeQuality link). Title explicitly '自测留档'.",
+        "url": "https://www.nodeseek.com/post-1046640-1"
+      },
+      {
+        "date": "2026-11-13",
+        "name": "NodeSeek bytevirt sg 3.5$",
+        "note": "Genuine user self-test archive dated 2026-11-13 23:57 CST (KVM, EPYC 7A23 2 cores, 2.4GB RAM, AS212336 ByteVirt LLC, Singapore, GB5/fio/IP quality data, NodeQuality link).",
+        "url": "https://www.nodeseek.com/post-1052505-1"
+      }
+    ],
+    "gate2": [
+      {
+        "date": "2026-11-11",
+        "name": "NodeSeek ByteVirt TW Hinet 这一款 IP 质量怎么样",
+        "note": "Original community post dated by its embedded report 2026-11-11 20:10 CST: user asks whether ByteVirt TW Hinet is reliable as a Claude landing machine vs HighEndNetwork/TCSCloud Hinet ('用来当 cladue 的 落地机靠谱吗？'), posting full hardware/IP quality test data (TW native IP, all streaming unlock). A genuine in-community quality/reputation discussion post (question + own test data).",
+        "url": "https://www.nodeseek.com/post-1043819-1"
+      }
+    ],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "ByteVirt official NAT-LXC store page",
+        "note": "Fetched live 2026-12-06: official store page loads and states NAT-LXC plans/specs (1 core/512MB/6GB SSD/20 NAT ports/550GB @ 500Mbps; 2 cores/1GB/8GB/750GB; LXC, 1 backup, IPv4-blocked-use-IPv6 warning, standard + special locations HK/SG/Tokyo/Taiwan/Istanbul/Falkenstein etc., Looking Glass links per location). Price numerals were NOT present in the text-fetch output, so no specific price is claimed from this fetch.",
+        "url": "https://www.bytevirt.com/store/nat-lxc"
+      }
+    ],
+    "merchant": "ByteVirt bytevirt.com",
+    "verdict": "pass"
+  },
+  {
+    "failReasons": [
+      "gate1 无合格证据：检索仅见官方 Reviews 页与 cryptwerk 目录页（标注 No reviews yet），无 Reddit/论坛用户实测、无 YouTube 用户测评；vcc.is 的 Trustpilot 评价属另一域名，不计入。",
+      "gate2 无合格证据：site:nodeseek.com 检索无结果，HostLoc/V2EX/Reddit 均未检索到用户口碑讨论帖。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "Vcc.io 官网首页（官方费率）",
+        "note": "官网可打开并明示费率：Cards from $3、Deposit 3% · withdraw 3%、top-ups from 3%、Card unload 1%、No monthly fee，页脚标注 Fees last updated 4 Dec 2026；存款限额 $30–$10,000/tx。属官方一手数据，gate3 成立。",
+        "url": "https://vcc.io/"
+      }
+    ],
+    "merchant": "Vcc.io",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 无合格证据：仅见 vccfinder/vccdir 等联盟聚合评测（按规则排除），SourceForge 显示 Overall 0.0/5 无用户评价；vccdir 亦自述未定位到实质独立测评。无论坛用户实测、无 YouTube 用户测评。",
+      "gate2 无合格证据：site:nodeseek.com 检索无结果，Reddit/HostLoc/V2EX 均未检索到用户口碑讨论帖。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "RDVCC 官网首页（官方费率）",
+        "note": "官网可打开并明示费率：充值 0.5%、开卡 $1 起、月费/年费 $0、提现每笔 $2（TRC20 起提 $12 / ERC20 起提 $3）、35 USD 起充、50+ BIN。属官方一手数据，gate3 成立。",
+        "url": "https://rdvcc.com"
+      }
+    ],
+    "merchant": "RDVCC 融达虚拟信用卡",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 无合格证据：仅见 vccfinder/vccdir/virtualcardx 联盟聚合评测（按规则排除，且 vccdir 自述未做真实刷卡测试）；Gridinsoft 亦标注 no established public user-review history。无 Reddit/论坛用户实测、无 YouTube 用户测评（YouTube 检索结果均为塔罗牌无关内容）。",
+      "gate2 无合格证据：site:nodeseek.com 检索无结果，未检索到 HostLoc/V2EX/Reddit 用户口碑讨论帖。",
+      "gate3 无合格证据：官网可打开，但首页未公布开卡费/充值费等具体费率数字，仅称以正式费率说明和服务协议为准，仅有 1.5% 消费返现（门槛 50 美元）营销信息，无法核验核心费用数据。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [],
+    "merchant": "79Card",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 无合格证据：funpayfi.com 仅见 virtualcardx 2025-12-03 评测（联盟博客，按规则排除，且早于 2026-10-06 两月门槛）与 vccfinder 聚合页；其余 FunPay 结果均为无关的游戏交易市场 funpay.com（不同主体，不计入）。无论坛用户实测、无 YouTube 用户测评。",
+      "gate2 无合格证据：site:nodeseek.com 检索无结果，未检索到 HostLoc/V2EX/Reddit 针对 funpayfi.com 的用户口碑讨论帖。",
+      "gate3 无合格证据：官网 funpayfi.com 可打开（最近抓取 2026-11-25），但页面仅有口号文案，Active Card Bins 显示 No data，未公布任何开卡/充值费率，页脚为 © FunPay Limited 2023，无法核验费用与卡信息数据。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [],
+    "merchant": "FunPay",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 无合格证据：仅见 visaspay/vccfinder/virtualcardx 等联盟推广与聚合评测（按规则排除；virtualcardx 实测文为 2025-02-11，早于两月门槛）；kjbridge 帖为带邀请码的推广文。无 Reddit/论坛用户实测、无 YouTube 用户测评。",
+      "gate2 无合格证据：NodeSeek 仅有推广版块内商家/代理（huazai）发布的推广帖（如1U开卡、1%充值），属商家自推而非用户口碑讨论；未检索到 HostLoc/V2EX/Reddit 用户讨论帖。",
+      "gate3 无合格证据：官网 ueepay.com 为动态加载应用，本次抓取无可提取文本，无法直接核验费率；第三方核查（2026-11-01）亦称官网不公布费率表与牌照号，费用需登录后查看，故官方费用数据不可核验。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [],
+    "merchant": "UeePay",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 站外用户测评：未找到任何合格证据。以「鸭腿API中转站 yatui.cc 测评/评价」及 YouTube 检索，命中的只有官网自身页面，未发现论坛用户实测帖、Reddit 用户报告或 YouTube 用户评测。",
+      "gate2 站内口碑讨论：未找到合格证据。site:nodeseek.com 检索无该商家讨论帖（命中均为无关内容），linux.do/V2EX/HostLoc 亦无相关口碑讨论。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "鸭腿API中转站官网 yatui.cc（2026-12-06 抓取确认可打开）",
+        "note": "官网可正常打开。页面明示：注册后有 0.1 测试额度；渠道倍率 0.02–0.2×（PLUS/PRO/TEAM/K12）；新用户注册即获得免费体验额度、无需绑定支付方式；OpenAI 兼容 API，支持 Codex/Claude Code/Gemini CLI。真实数据来源成立。",
+        "url": "https://yatui.cc/"
+      }
+    ],
+    "merchant": "鸭腿API中转站",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate2 站内口碑讨论：未找到 2026-10-06 之后的合格讨论。V2EX 相关帖均为 2023 年；linux.do 相关提及为 2026 年 1 月及 2025 年 7 月，均超过 2 个月新鲜度线，不予计入。近期命中的 eggstriker/holysheep 等为聚合测评/营销内容，按规则不计入口碑讨论。"
+    ],
+    "gate1": [
+      {
+        "date": "2026-11-29",
+        "name": "华为云开发者社区博主帖《高并发 API 中转站怎么选？从一次 2026 年会员日故障复盘六家服务的架构承载力》",
+        "note": "社区用户实测帖（页面 2026-11-29 抓取确认存在，复盘 2026 年 10 月下旬故障）。含压测方法（QPS 从 10 起每 10 分钟翻倍至成功率跌破 90%）与 API2D 具体数据：约 110 QPS 时排队延迟上升但不直接拒绝；观察到短 TTL 本地缓存；SSE 逐条转发但断流无错误事件。注：该帖结论明显偏向 4SAPI，存在软文倾向可能，但对 API2D 的观测数据具体可核，计为用户实测并标注此风险。",
+        "url": "https://bbs.huaweicloud.com/blogs/516717"
+      }
+    ],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "API2D 官网 api2d.com（2026-12-06 抓取确认可打开）",
+        "note": "官网可正常打开。页面明示计费：按实际 Token 收费，聊天接口价格约为 OpenAI 的 1.5 倍（3.5 元充值档位除外），每次调用最低消耗 1P、命中缓存免费；模型覆盖 OpenAI、Claude、StableDiffusion、腾讯云、向量数据库、Tools 等。真实数据来源成立。",
+        "url": "https://api2d.com"
+      }
+    ],
+    "merchant": "API2D",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 站外用户测评：未找到 2026-10-06 之后的合格用户实测。Telegram「技术拾荒者」8 家横评所用价格数据为 2026 年 4 月，超过新鲜度线；hu-qian 评测为 2025-11-26；eggstriker/aitshirtdesign/veridrop 为聚合测评站，按规则不计入用户测评。linux.do 上 PackyCode 讨论帖（2025-11、2026-01/02）亦均超过新鲜度线。"
+    ],
+    "gate1": [],
+    "gate2": [
+      {
+        "date": "2026-11-17",
+        "name": "NodeSeek 帖《大佬们，现在有没有稳一点的全模型 API 上游推荐？》",
+        "note": "NodeSeek 社区用户口碑讨论（2026-12-06 抓取时回复显示 19 天前，约 2026-11-17）。用户原话：「我一直用PackyAPI，虽然很多人说它不好，但我觉得挺好用」——真实用户在社区推荐帖中的第一手使用评价，属站内口碑讨论。",
+        "url": "https://www.nodeseek.com/post-1058074-1"
+      }
+    ],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "PackyAPI 官网 packyapi.com（2026-12-06 抓取确认可打开，页面标注 Updated 2026-12-05）",
+        "note": "官网可正常打开。页面明示：统一大模型接口网关，一站式接入 Claude、Claude Code、GPT、Codex、Gemini、Azure OpenAI 等主流服务，兼容 OpenAI 接口协议，接入地址 https://www.packyapi.ai。注：首页未公开具体价格表与免费额度，价格需登录控制台查看。真实数据来源成立（站点存活+模型信息可核）。",
+        "url": "https://packyapi.com/"
+      }
+    ],
+    "merchant": "PackyAPI（PackyCode）",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate1 站外用户测评：未找到合格证据。trustscope 两篇（2026-10-26、2026-11-01）是安全资讯站对 2026 年 8 月 Azure 存储桶数据暴露事件的报道，非用户实测；eggstriker/aifreetool 为聚合测评/含联盟链接，按规则不计入；veridrop 为聚合检测站，不计入用户测评。",
+      "gate2 站内口碑讨论：未找到合格证据。V2EX 帖 t/1259090（2026-11-23）仅在通用选型建议中把 302.AI 列为例举平台，无第一手使用口碑，不计入；linux.do 相关提及均为 2026 年 1–2 月及 2025 年，超过新鲜度线。"
+    ],
+    "gate1": [],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "302.AI 官网 302.ai（2026-12-06 抓取确认可打开）",
+        "note": "官网可正常打开，首页直接公开大量模型价格（如 sale/claude-fable-5-2 输入 $6.8/1M tokens、输出 $34/1M tokens；sale/deepseek-v4.1-flash-1017 输入 $0.09/1M tokens 起），覆盖 OpenAI/Anthropic/Gemini/通义/DeepSeek/智谱等，按用量付费。真实数据来源成立。",
+        "url": "https://302.ai/"
+      }
+    ],
+    "merchant": "302.AI",
+    "verdict": "fail"
+  },
+  {
+    "failReasons": [
+      "gate2 站内口碑讨论：未找到 2026-10-06 之后的合格讨论。EndeavourOS 论坛用户 PSA 帖为 2026-08-24，超过新鲜度线；linux.do 相关帖最新为 2026-04-01 及 2025 年，均过期；rate.linux.do/check.linux.do 未收录该商家（据 aitshirtdesign 2026-08-23 核查）。近期命中的 eggstriker/freeairouter 为聚合测评站，按规则不计入口碑讨论。"
+    ],
+    "gate1": [
+      {
+        "date": "2026-11-30",
+        "name": "掘金用户帖《30 路 DeepSeek 并行跑 5 个项目：多 Agent 开发架构的算力路由与 API 踩坑复盘》（作者 Acorner-VJ）",
+        "note": "开发者社区用户实测复盘（2026-11-30 发布，实测基准 2026-10-31）。作者以 30 路并发、日均 4 万+ 请求的真实生产负载横评各渠道，对 AIHubMix 给出具体价格（1017 独立路由谷时 $0.0775/$0.00155/$0.31 每百万 tokens、10/29–11/12 半价、Stripe $15 起充）并推荐其作为高性价比弹性路由。注：对 AIHubMix 的覆盖以价格/路由规则为主，非专测深测，证据强度中等。",
+        "url": "https://juejin.cn/post/7713616999759659050"
+      },
+      {
+        "date": "2026-11-29",
+        "name": "华为云开发者社区博主帖《高并发 API 中转站怎么选？从一次 2026 年会员日故障复盘六家服务的架构承载力》",
+        "note": "社区用户实测帖（2026-11-29 抓取确认存在）。含压测数据：AiHubMix 约 120 QPS 时部分渠道熔断、成功率缓慢下滑；SSE 整体流畅、偶发渠道切换导致流中断；评价为多渠道聚合带容灾但调度偏粗。注：该帖结论偏向 4SAPI，标注软文倾向风险。",
+        "url": "https://bbs.huaweicloud.com/blogs/516717"
+      }
+    ],
+    "gate2": [],
+    "gate3": [
+      {
+        "date": "2026-12-06",
+        "name": "AIHubMix 官网 aihubmix.com（2026-12-06 抓取确认可打开）",
+        "note": "官网可正常打开。页面明示：730+ 模型、官方云路由、按量付费（Pay as you go），一个 Key 接入全部主流模型；站内博客 2026-12-04 仍在更新；页脚 © 2023-2026 AIHubMix, LLC，并提供状态页 status.aihubmix.com。真实数据来源成立。",
+        "url": "https://aihubmix.com/"
+      }
+    ],
+    "merchant": "AIHubMix",
+    "verdict": "fail"
+  }
+]

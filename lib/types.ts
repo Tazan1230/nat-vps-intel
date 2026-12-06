@@ -13,6 +13,19 @@ export interface CommunitySource {
   url: string;
 }
 
+/**
+ * Evidence for the three-gate acceptance rule. Each list holds checkable
+ * source links; empty lists mean that gate has no evidence yet.
+ *  - offSiteReviews: 站外用户测评 (real user reviews, NOT third-party marketing bloggers)
+ *  - reputationDiscussions: 站内用户口碑讨论 (in-community reputation discussions)
+ *  - dataSources: 真实数据来源 (real data sources backing price/offer claims)
+ */
+export interface GateEvidence {
+  offSiteReviews: CommunitySource[];
+  reputationDiscussions: CommunitySource[];
+  dataSources: CommunitySource[];
+}
+
 export type SourceType =
   | "商家官网"
   | "官方频道"
@@ -57,6 +70,7 @@ export interface IntelItem {
   region: Region;
   category: Category;
   offerText: string;
+  gateEvidence: GateEvidence;
 }
 
 /**
@@ -169,4 +183,32 @@ export function computeStats(items: IntelItem[], now: Date = new Date()): IntelS
     qualified,
     leadPool: items.length - qualified,
   };
+}
+
+/** Explicit risk flags in riskNote that disqualify an item regardless of gates. */
+export const RISK_FLAG_PATTERN = /灵车|暂停|跑路|风评不一|已过期/;
+
+export interface GateResult {
+  gate1: boolean;
+  gate2: boolean;
+  gate3: boolean;
+  passed: boolean;
+}
+
+/**
+ * Three-gate acceptance rule. An item is LISTED only if it passes ALL gates:
+ *  - gate1 站外用户测评: at least one off-site user review on record
+ *  - gate2 站内口碑讨论: at least one in-community reputation discussion on record
+ *  - gate3 真实数据来源: at least one real data source AND official site verified
+ * Any explicit risk flag in riskNote （灵车/暂停/跑路/风评不一/已过期） fails
+ * the item regardless of evidence. Items that do not pass stay in the
+ * internal verification pool and are never shown on the site.
+ */
+export function computeGates(item: IntelItem): GateResult {
+  const gate1 = item.gateEvidence.offSiteReviews.length >= 1;
+  const gate2 = item.gateEvidence.reputationDiscussions.length >= 1;
+  const gate3 =
+    item.gateEvidence.dataSources.length >= 1 && item.verifyStatus === "官网已核验";
+  const riskFlagged = RISK_FLAG_PATTERN.test(item.riskNote);
+  return { gate1, gate2, gate3, passed: gate1 && gate2 && gate3 && !riskFlagged };
 }
