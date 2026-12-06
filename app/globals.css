@@ -67,6 +67,9 @@ h1 { font-size: 28px; margin: 0 0 8px; }
 .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid currentColor; white-space: nowrap; }
 .badge-ok { color: var(--ok); }
 .badge-lead { color: var(--lead); }
+.badge-corr-multi { color: var(--ok); font-weight: 600; }
+.badge-corr-single { color: var(--fg); }
+.badge-corr-none { color: var(--muted); }
 .price { font-weight: 600; margin: 8px 0 4px; }
 .meta { color: var(--muted); font-size: 13px; margin: 4px 0; word-break: break-all; }
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 8px 0; }

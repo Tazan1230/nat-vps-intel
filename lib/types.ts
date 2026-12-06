@@ -83,6 +83,72 @@ export function computeTier(item: IntelItem, now: Date = new Date()): DeliveryTi
   return "正式推送";
 }
 
+export type CorroborationLevel = "多方应证" | "单源核验" | "未应证";
+
+/**
+ * Corroboration level is computed, never stored in seed data.
+ *  - 多方应证: official site verified AND at least one community source
+ *  - 单源核验: official site verified, no community source yet
+ *  - 未应证: anything else (pending / lead only)
+ */
+export function computeCorroboration(item: IntelItem): CorroborationLevel {
+  if (item.verifyStatus !== "官网已核验") return "未应证";
+  return item.communitySources.length >= 1 ? "多方应证" : "单源核验";
+}
+
+/** Sort rank for corroboration: lower sorts first. */
+export const CORROBORATION_RANK: Record<CorroborationLevel, number> = {
+  "多方应证": 0,
+  "单源核验": 1,
+  "未应证": 2,
+};
+
+export const FRESHNESS_DISCARD_DAYS = 60;
+
+/**
+ * Freshness discard rule: an item whose latest community discussion date is
+ * known and older than 60 days is discarded from the listing entirely.
+ * Unknown (null) dates are kept and sorted to the back instead.
+ */
+export function isExpired(item: IntelItem, now: Date = new Date()): boolean {
+  if (!item.latestDiscussionDate) return false;
+  const discussed = new Date(item.latestDiscussionDate + "T00:00:00Z");
+  if (Number.isNaN(discussed.getTime())) return false;
+  const ageMs = now.getTime() - discussed.getTime();
+  return ageMs > FRESHNESS_DISCARD_DAYS * 24 * 60 * 60 * 1000;
+}
+
+/**
+ * Recommended sort (default):
+ *  1. 正式推送 tier before 线索池
+ *  2. corroboration: 多方应证 > 单源核验 > 未应证
+ *  3. latestDiscussionDate descending, null last
+ *  4. price ascending, null last
+ */
+export function compareRecommended(a: IntelItem, b: IntelItem, now: Date = new Date()): number {
+  const tierRank = (item: IntelItem) => (computeTier(item, now) === "正式推送" ? 0 : 1);
+  const byTier = tierRank(a) - tierRank(b);
+  if (byTier !== 0) return byTier;
+
+  const byCorroboration =
+    CORROBORATION_RANK[computeCorroboration(a)] - CORROBORATION_RANK[computeCorroboration(b)];
+  if (byCorroboration !== 0) return byCorroboration;
+
+  if (a.latestDiscussionDate && b.latestDiscussionDate) {
+    const byDate = b.latestDiscussionDate.localeCompare(a.latestDiscussionDate);
+    if (byDate !== 0) return byDate;
+  } else if (a.latestDiscussionDate) {
+    return -1;
+  } else if (b.latestDiscussionDate) {
+    return 1;
+  }
+
+  if (a.priceMonthlyCny === null && b.priceMonthlyCny === null) return 0;
+  if (a.priceMonthlyCny === null) return 1;
+  if (b.priceMonthlyCny === null) return -1;
+  return a.priceMonthlyCny - b.priceMonthlyCny;
+}
+
 export interface IntelStats {
   total: number;
   benchmark: number;

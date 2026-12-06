@@ -4,13 +4,17 @@ import { useMemo, useState } from "react";
 import {
   computeTier,
   computeStats,
+  computeCorroboration,
+  compareRecommended,
+  isExpired,
   CATEGORY_LABELS,
   type Category,
+  type CorroborationLevel,
   type IntelItem,
   type Region,
 } from "@/lib/types";
 
-type SortMode = "priceAsc" | "latestDiscussion";
+type SortMode = "recommended" | "priceAsc" | "latestDiscussion";
 type RegionFilter = "全部" | Region;
 type CategoryFilter = "全部" | Category;
 
@@ -29,6 +33,12 @@ const KW_LABELS: Array<[keyof IntelItem["kwDetail"], string]> = [
   ["freeTrial", "免费试用"],
 ];
 
+const CORROBORATION_BADGE_CLASS: Record<CorroborationLevel, string> = {
+  "多方应证": "badge badge-corr-multi",
+  "单源核验": "badge badge-corr-single",
+  "未应证": "badge badge-corr-none",
+};
+
 function freshnessLabel(date: string | null): string {
   if (!date) return "未核实";
   return date;
@@ -41,24 +51,36 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
   const [onlyQualified, setOnlyQualified] = useState(false);
   const [onlyFreeTrial, setOnlyFreeTrial] = useState(false);
   const [onlyBenchmark, setOnlyBenchmark] = useState(false);
-  const [sort, setSort] = useState<SortMode>("priceAsc");
+  const [sort, setSort] = useState<SortMode>("recommended");
 
   const stats = useMemo(() => computeStats(items), [items]);
 
+  // Freshness discard: known latest-discussion dates older than 60 days are
+  // excluded from the listing entirely; unknown (null) dates are kept.
+  const { freshItems, expiredCount } = useMemo(() => {
+    const fresh: IntelItem[] = [];
+    let expired = 0;
+    for (const item of items) {
+      if (isExpired(item)) expired += 1;
+      else fresh.push(item);
+    }
+    return { freshItems: fresh, expiredCount: expired };
+  }, [items]);
+
   const categoryCounts = useMemo(() => {
     const counts: Record<CategoryFilter, number> = {
-      "全部": items.length,
+      "全部": freshItems.length,
       "vps-nat": 0,
       vcc: 0,
       "ai-relay": 0,
     };
-    for (const item of items) counts[item.category] += 1;
+    for (const item of freshItems) counts[item.category] += 1;
     return counts;
-  }, [items]);
+  }, [freshItems]);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const filtered = items.filter((item) => {
+    const filtered = freshItems.filter((item) => {
       if (category !== "全部" && item.category !== category) return false;
       if (q) {
         const hay = `${item.merchant} ${item.url} ${item.priceText} ${item.riskNote} ${item.offerText}`.toLowerCase();
@@ -71,7 +93,9 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
       return true;
     });
     const sorted = [...filtered];
-    if (sort === "priceAsc") {
+    if (sort === "recommended") {
+      sorted.sort((a, b) => compareRecommended(a, b));
+    } else if (sort === "priceAsc") {
       sorted.sort((a, b) => {
         if (a.priceMonthlyCny === null && b.priceMonthlyCny === null) return 0;
         if (a.priceMonthlyCny === null) return 1;
@@ -87,7 +111,7 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
       });
     }
     return sorted;
-  }, [items, query, category, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
+  }, [freshItems, query, category, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
 
   return (
     <div>
@@ -96,6 +120,9 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
         <div className="stat"><strong>{stats.benchmark}</strong><span>对标池</span></div>
         <div className="stat"><strong>{stats.qualified}</strong><span>达标推送</span></div>
         <div className="stat"><strong>{stats.leadPool}</strong><span>线索池</span></div>
+        {expiredCount > 0 ? (
+          <div className="stat"><strong>{expiredCount}</strong><span>过期丢弃</span></div>
+        ) : null}
       </section>
 
       <nav className="tabs" aria-label="情报板块">
@@ -127,6 +154,7 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
           <option value="其他">其他</option>
         </select>
         <select value={sort} onChange={(e) => setSort(e.target.value as SortMode)} aria-label="排序">
+          <option value="recommended">推荐排序</option>
           <option value="priceAsc">价格从低到高</option>
           <option value="latestDiscussion">最新社区讨论</option>
         </select>
@@ -143,6 +171,7 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
         <div className="grid">
           {visible.map((item) => {
             const tier = computeTier(item);
+            const corroboration = computeCorroboration(item);
             return (
               <article key={item.id} className="card">
                 <header>
@@ -151,6 +180,7 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
                   </h2>
                   <span className="badges">
                     <span className="badge badge-cat">{CATEGORY_LABELS[item.category]}</span>
+                    <span className={CORROBORATION_BADGE_CLASS[corroboration]}>{corroboration}</span>
                     <span className={tier === "正式推送" ? "badge badge-ok" : "badge badge-lead"}>{tier}</span>
                   </span>
                 </header>
