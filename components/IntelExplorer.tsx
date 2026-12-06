@@ -1,10 +1,25 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { computeTier, computeStats, type IntelItem, type Region } from "@/lib/types";
+import {
+  computeTier,
+  computeStats,
+  CATEGORY_LABELS,
+  type Category,
+  type IntelItem,
+  type Region,
+} from "@/lib/types";
 
 type SortMode = "priceAsc" | "latestDiscussion";
 type RegionFilter = "全部" | Region;
+type CategoryFilter = "全部" | Category;
+
+const CATEGORY_TABS: Array<{ value: CategoryFilter; label: string }> = [
+  { value: "全部", label: "全部" },
+  { value: "vps-nat", label: "VPS·NAT" },
+  { value: "vcc", label: CATEGORY_LABELS.vcc },
+  { value: "ai-relay", label: CATEGORY_LABELS["ai-relay"] },
+];
 
 const KW_LABELS: Array<[keyof IntelItem["kwDetail"], string]> = [
   ["vps", "VPS"],
@@ -21,6 +36,7 @@ function freshnessLabel(date: string | null): string {
 
 export default function IntelExplorer({ items }: { items: IntelItem[] }) {
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CategoryFilter>("全部");
   const [region, setRegion] = useState<RegionFilter>("全部");
   const [onlyQualified, setOnlyQualified] = useState(false);
   const [onlyFreeTrial, setOnlyFreeTrial] = useState(false);
@@ -29,11 +45,23 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
 
   const stats = useMemo(() => computeStats(items), [items]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryFilter, number> = {
+      "全部": items.length,
+      "vps-nat": 0,
+      vcc: 0,
+      "ai-relay": 0,
+    };
+    for (const item of items) counts[item.category] += 1;
+    return counts;
+  }, [items]);
+
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     const filtered = items.filter((item) => {
+      if (category !== "全部" && item.category !== category) return false;
       if (q) {
-        const hay = `${item.merchant} ${item.url} ${item.priceText} ${item.riskNote}`.toLowerCase();
+        const hay = `${item.merchant} ${item.url} ${item.priceText} ${item.riskNote} ${item.offerText}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       if (region !== "全部" && item.region !== region) return false;
@@ -59,7 +87,7 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
       });
     }
     return sorted;
-  }, [items, query, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
+  }, [items, query, category, region, onlyQualified, onlyFreeTrial, onlyBenchmark, sort]);
 
   return (
     <div>
@@ -69,6 +97,20 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
         <div className="stat"><strong>{stats.qualified}</strong><span>达标推送</span></div>
         <div className="stat"><strong>{stats.leadPool}</strong><span>线索池</span></div>
       </section>
+
+      <nav className="tabs" aria-label="情报板块">
+        {CATEGORY_TABS.map((tab) => (
+          <button
+            key={tab.value}
+            type="button"
+            className={category === tab.value ? "tab tab-active" : "tab"}
+            aria-pressed={category === tab.value}
+            onClick={() => setCategory(tab.value)}
+          >
+            {tab.label}（{categoryCounts[tab.value]}）
+          </button>
+        ))}
+      </nav>
 
       <section className="filters" aria-label="筛选">
         <input
@@ -107,9 +149,13 @@ export default function IntelExplorer({ items }: { items: IntelItem[] }) {
                   <h2>
                     <a href={item.url} target="_blank" rel="noopener noreferrer">{item.merchant}</a>
                   </h2>
-                  <span className={tier === "正式推送" ? "badge badge-ok" : "badge badge-lead"}>{tier}</span>
+                  <span className="badges">
+                    <span className="badge badge-cat">{CATEGORY_LABELS[item.category]}</span>
+                    <span className={tier === "正式推送" ? "badge badge-ok" : "badge badge-lead"}>{tier}</span>
+                  </span>
                 </header>
                 <p className="price">{item.priceText}</p>
+                {item.offerText ? <p className="offer">优惠/免费：{item.offerText}</p> : null}
                 {item.portsText ? <p className="meta">端口：{item.portsText}</p> : null}
                 <ul className="tags">
                   <li>小众度：{item.nicheRating}级（对标 vps.soy）</li>

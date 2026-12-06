@@ -26,6 +26,13 @@ export type ReputationRating = "好评较高" | "中" | "差" | "未核实";
 export type CommunityHeat = "高" | "中" | "低" | "未核实";
 export type DeliveryTier = "正式推送" | "线索池";
 export type Region = "HK" | "国内" | "其他";
+export type Category = "vps-nat" | "vcc" | "ai-relay";
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  "vps-nat": "VPS / NAT",
+  vcc: "VCC 虚拟卡",
+  "ai-relay": "AI 中转站",
+};
 
 export interface IntelItem {
   id: string;
@@ -48,6 +55,8 @@ export interface IntelItem {
   riskNote: string;
   isBenchmark: boolean;
   region: Region;
+  category: Category;
+  offerText: string;
 }
 
 /**

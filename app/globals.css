@@ -38,6 +38,19 @@ h1 { font-size: 28px; margin: 0 0 8px; }
 }
 .stat strong { font-size: 22px; }
 .stat span { color: var(--muted); font-size: 13px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 12px; }
+.tab {
+  font: inherit; font-size: 14px; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: transparent; color: var(--fg); padding: 6px 14px;
+}
+.tab-active { background: var(--fg); color: var(--bg); border-color: var(--fg); font-weight: 600; }
+.badges { display: inline-flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.badge-cat { color: var(--muted); }
+.offer {
+  font-size: 13px; font-weight: 600; color: var(--ok);
+  border: 1px dashed var(--ok); border-radius: 8px; padding: 4px 8px; margin: 6px 0;
+}
 .filters {
   display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
   border: 1px solid var(--border); border-radius: 10px; padding: 12px; margin-bottom: 8px;

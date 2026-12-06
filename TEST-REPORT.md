@@ -48,3 +48,29 @@ natseek、7inet、bigchick 本次未达（与此前官网抓取失败记录一�
    （根域名 vs www/自拟子域名）待用户决定与提供 Vercel 账号访问。
 8. **Vercel Hobby 商用限制**：免费版限个人非商用；Cloudflare 备选方案与
    Workers 10ms CPU 限制已在 README 说明。
+
+## 变更测试：新增板块（VCC 虚拟卡 / AI 中转站）— 2026-12-06
+
+本地改动，未推送 GitHub、未部署。
+
+- 数据：`data/intel.json` 由 25 条增至 46 条 — 原 25 条补 `category:"vps-nat"`、`offerText:""`（其余字段值未改），合并 `data/new-categories-seed.json` 21 条（VCC 10、AI 中转站 11）。板块计数：VPS/NAT 25、VCC 虚拟卡 10、AI 中转站 11。
+- 类型：`lib/types.ts` 新增 `category`、`offerText` 与 `CATEGORY_LABELS`；`computeTier` 逻辑未改。
+- UI：顶部板块标签（全部/VPS·NAT/VCC 虚拟卡/AI 中转站，带计数），原有筛选（关键词、地区、只看达标、只看免费试用、只看对标池、排序）在板块内继续生效；卡片新增板块徽标，`offerText` 非空时高亮显示「优惠/免费」行。
+
+### 构建：PASS
+
+`npm run build` 成功（Next.js 15.5.29，Compiled successfully，类型检查通过；`/` 静态预渲染 105 kB First Load JS，`/api/refresh` 动态路由）。
+
+### 冒烟：PASS
+
+本地 `npm run start`（端口 3100）：
+
+| 检查项 | 结果 |
+| --- | --- |
+| GET `/` | HTTP 200 |
+| 板块标签 | 「全部（46）」「VPS·NAT（25）」「VCC 虚拟卡（10）」「AI 中转站（11）」均在页面中 |
+| VCC 商家 | Vcc.io 在页面中 |
+| AI 商家 | 鸭腿API中转站、API2D 在页面中 |
+| 优惠行 | 「优惠/免费」高亮行存在（21 条新条目 offerText 非空） |
+| GET `/api/refresh` 无密钥 | HTTP 401（与改动前一致） |
+| 层级 | 46 条全部为线索池、达标 0（新条目好评/社区热度均为未核实，符合预期，未编造） |
