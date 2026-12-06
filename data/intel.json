@@ -177,8 +177,25 @@
     "reputationRating": "未核实",
     "reputationNote": "",
     "communityHeat": "未核实",
-    "communitySources": [],
-    "latestDiscussionDate": null,
+    "communitySources": [
+      {
+        "name": "NodeSeek Akile LAXLite-Mini 15.99¥/月",
+        "url": "https://www.nodeseek.com/post-1066551-1"
+      },
+      {
+        "name": "NodeSeek Akile TWHinet-Mini-NAT 留档",
+        "url": "https://www.nodeseek.com/post-1035137-1"
+      },
+      {
+        "name": "NodeSeek 留了1个AKile 澳门 MOLite-One还是很实用的",
+        "url": "https://www.nodeseek.com/post-1066000-1"
+      },
+      {
+        "name": "NodeSeek akile 审核过了是不是就要打钱了",
+        "url": "https://www.nodeseek.com/post-988738-1"
+      }
+    ],
+    "latestDiscussionDate": "2026-11-19",
     "trafficStatus": "未核实",
     "adsStatus": "未核实",
     "riskNote": "相对知名，按对标标准降级（B级）",
@@ -315,8 +332,21 @@
     "reputationRating": "未核实",
     "reputationNote": "",
     "communityHeat": "未核实",
-    "communitySources": [],
-    "latestDiscussionDate": null,
+    "communitySources": [
+      {
+        "name": "NodeSeek NQ-WAWO HK-Simple-2G-47 年付59¥ 自用留档",
+        "url": "https://www.nodeseek.com/post-1061636-1"
+      },
+      {
+        "name": "NodeSeek wawo zouter v6vps datawave有坛友对比移动v6哪家更快乐吗？",
+        "url": "https://www.nodeseek.com/post-1051171-1"
+      },
+      {
+        "name": "NodeSeek wawo风险提醒",
+        "url": "https://www.nodeseek.com/post-997016-1"
+      }
+    ],
+    "latestDiscussionDate": "2026-11-18",
     "trafficStatus": "未核实",
     "adsStatus": "未核实",
     "riskNote": "",
@@ -864,8 +894,21 @@
     "reputationRating": "未核实",
     "reputationNote": "",
     "communityHeat": "未核实",
-    "communitySources": [],
-    "latestDiscussionDate": null,
+    "communitySources": [
+      {
+        "name": "NodeSeek [NQ自测留档]bytevirt VPS-2048-KVM-HK",
+        "url": "https://www.nodeseek.com/post-1046640-1"
+      },
+      {
+        "name": "NodeSeek bytevirt sg 3.5$",
+        "url": "https://www.nodeseek.com/post-1052505-1"
+      },
+      {
+        "name": "NodeSeek ByteVirt TW Hinet 这一款 IP 质量怎么样",
+        "url": "https://www.nodeseek.com/post-1043819-1"
+      }
+    ],
+    "latestDiscussionDate": "2026-11-13",
     "trafficStatus": "未核实",
     "adsStatus": "未核实",
     "riskNote": "相对知名，按对标标准降级；无免费试用",
