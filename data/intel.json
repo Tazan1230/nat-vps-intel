@@ -1,10 +1,19 @@
 [
   {
     "reputationRating": "未核实",
-    "reputationNote": "",
+    "reputationNote": "两条 NodeSeek 提及均为中性留档/购买提及，不足以定好评与热度",
     "communityHeat": "未核实",
-    "communitySources": [],
-    "latestDiscussionDate": null,
+    "communitySources": [
+      {
+        "name": "NodeSeek [NQ] vps.soy SG nat留档 (2026-12-03)",
+        "url": "https://www.nodeseek.com/post-1102613-1"
+      },
+      {
+        "name": "NodeSeek 深港/广港IX哪里买？(vps.soy 提及)",
+        "url": "https://www.nodeseek.com/post-1064675-1"
+      }
+    ],
+    "latestDiscussionDate": "2026-12-03",
     "trafficStatus": "未核实",
     "adsStatus": "未核实",
     "riskNote": "小众度对标基准（S级）",
